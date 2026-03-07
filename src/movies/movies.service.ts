@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm/repository/Repository.js";
 
-import { MovieDto } from "./dto/movie.dto";
+import { MovieDto } from "./dto/create-movie.dto";
 import { MovieEntity } from "./entities/movie.entity";
 
 @Injectable()
@@ -23,7 +23,7 @@ export class MoviesService {
     });
   }
 
-  async findById(id: number): Promise<MovieEntity> {
+  async findById(id: string): Promise<MovieEntity> {
     const movie = await this.movieRepository.findOne({ where: { id } });
     if (!movie) {
       throw new NotFoundException("Movie not found");
@@ -38,7 +38,7 @@ export class MoviesService {
     return await this.movieRepository.save(newMovie);
   }
 
-  async update(id: number, dto: MovieDto): Promise<MovieEntity> {
+  async update(id: string, dto: MovieDto): Promise<MovieEntity> {
     const movie = await this.findById(id);
 
     Object.assign(movie, dto);
@@ -46,7 +46,7 @@ export class MoviesService {
     return await this.movieRepository.save(movie);
   }
 
-  async delete(id: number): Promise<string> {
+  async delete(id: string): Promise<string> {
     const movie = await this.findById(id);
     await this.movieRepository.remove(movie);
 

@@ -1,9 +1,10 @@
+import { ReviewEntity } from "src/review/entity/review.entity";
 import {
   Column,
   CreateDateColumn,
   Entity,
-  Generated,
-  PrimaryColumn,
+  OneToMany,
+  PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from "typeorm";
 
@@ -22,8 +23,7 @@ export enum Genre {
 
 @Entity("movies")
 export class MovieEntity {
-  @PrimaryColumn()
-  @Generated("uuid")
+  @PrimaryGeneratedColumn("uuid")
   id: string;
 
   @Column({
@@ -68,6 +68,9 @@ export class MovieEntity {
     default: true,
   })
   isAvailable: boolean;
+
+  @OneToMany(() => ReviewEntity, review => review.movie)
+  reviews: ReviewEntity[];
 
   @CreateDateColumn({
     name: "created_at",

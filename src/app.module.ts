@@ -1,12 +1,18 @@
-import { Module } from "@nestjs/common";
+import {
+  type MiddlewareConsumer,
+  Module,
+  type NestModule,
+} from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
 
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
+import { LoggerMiddleware } from "./common/middlewares/logger.middleware";
 import { getTypeOrmConfig } from "./config/typeorm.config";
+import { MoviesModule } from "./movies/movies.module";
+import { ReviewModule } from "./review/review.module";
 import { TaskModule } from "./task/task.module";
-import { MoviesModule } from './movies/movies.module';
 
 @Module({
   imports: [
@@ -18,8 +24,13 @@ import { MoviesModule } from './movies/movies.module';
     }),
     TaskModule,
     MoviesModule,
+    ReviewModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LoggerMiddleware).forRoutes("*"); // Apply the logger middleware to all routes
+  }
+}
