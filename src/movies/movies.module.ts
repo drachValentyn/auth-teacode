@@ -6,7 +6,6 @@ import { MoviesController } from "./movies.controller";
 import { MoviesService } from "./movies.service";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([MovieEntity])],
   controllers: [MoviesController],
   providers: [MoviesService],
 })

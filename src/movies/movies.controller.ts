@@ -3,26 +3,24 @@ import {
   Controller,
   Delete,
   Get,
-  HttpStatus,
   Param,
   Post,
   Put,
-  UseGuards,
-  UseInterceptors,
-  UsePipes,
+  // UseGuards,
+  // UsePipes,
 } from "@nestjs/common";
 import {
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
-  ApiResponse,
   ApiTags,
 } from "@nestjs/swagger";
 import { UserAgent } from "src/common/decorators/user-agent.decorator";
-import { AuthGuard } from "src/common/guards/auth.guard";
-import { ResponseInterceptor } from "src/common/interceptors/response.interceptor";
-import { StringToLowercasePipe } from "src/common/pipes/string-to-lowercase.pipe";
+
+// import { AuthGuard } from "src/common/guards/auth.guard";
+// import { ResponseInterceptor } from "src/common/interceptors/response.interceptor";
+// import { StringToLowercasePipe } from "src/common/pipes/string-to-lowercase.pipe";
 
 import { MovieDto } from "./dto/create-movie.dto";
 import { MovieResponseDto } from "./dto/movie.dto";
@@ -66,13 +64,13 @@ export class MoviesController {
     return await this.moviesService.findById(id);
   }
 
-  @UsePipes(StringToLowercasePipe)
+  // @UsePipes(StringToLowercasePipe)
   @Post("create")
   async create(@Body() dto: MovieDto) {
     return await this.moviesService.create(dto);
   }
 
-  @UseGuards(AuthGuard) // Apply the authentication guard to this route
+  // @UseGuards(AuthGuard) // Apply the authentication guard to this route
   // @UseInterceptors(ResponseInterceptor) // Apply the response interceptor to this route
   @Put("update/:id")
   async update(@Param("id") id: string, @Body() dto: MovieDto) {

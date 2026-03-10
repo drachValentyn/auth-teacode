@@ -1,5 +1,12 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsInt, IsNotEmpty, IsString, Max, Min } from "class-validator";
+import {
+  IsDecimal,
+  IsInt,
+  IsNotEmpty,
+  IsString,
+  Max,
+  Min,
+} from "class-validator";
 
 export class MovieResponseDto {
   @ApiProperty({
@@ -17,6 +24,12 @@ export class MovieResponseDto {
   @IsString()
   @IsNotEmpty()
   title: string;
+
+  @IsString()
+  description: string;
+
+  @IsDecimal()
+  rating: number;
 
   @ApiProperty({
     description: "The release year of the movie",
