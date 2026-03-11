@@ -13,74 +13,15 @@ datasource db {
   provider = "postgresql"
 }
 
-enum Genre {
-  ACTION
-  COMEDY
-  DRAMA
-  HORROR
-  SCI_FI
+model User {
+  id String @id @default(uuid())
 
-  @@map("genre")
-}
+  email    String @unique
+  password String
+  name     String
 
-model Movie {
-  id          String  @id @default(uuid())
-  title       String  @db.VarChar(100)
-  description String? @db.Text
-  releaseYear Int     @map("release_year")
-  rating      Decimal @default(0.0) @db.Decimal(2, 1)
-  genre       Genre   @default(ACTION)
-  isPublic    Boolean @default(true) @map("is_public")
-  isAvailable Boolean @default(true) @map("is_available")
-
-  poster   MoviePoster? @relation(fields: [posterId], references: [id])
-  posterId String?      @unique @map("poster_id")
-
-  reviews Review[] @relation("movie_reviews")
-  actors  Actor[]  @relation("movie_actors")
-
-  createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@map("movies")
-}
-
-model MoviePoster {
-  id  String @id @default(uuid())
-  url String @db.VarChar(255)
-
-  movie Movie? @relation
-
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@map("movie_posters")
-}
-
-model Review {
-  id          String  @id @default(uuid())
-  title       String  @db.VarChar(100)
-  description String? @db.Text
-  releaseYear Int     @map("release_year")
-  movieId     String  @map("movie_id")
-  rating      Decimal @default(0.0) @db.Decimal(2, 1)
-
-  movie Movie @relation("movie_reviews", fields: [movieId], references: [id])
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@map("reviews")
-}
-
-model Actor {
-  id   String @id @default(uuid())
-  name String @db.VarChar(100)
-
-  movies Movie[] @relation("movie_actors")
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@map("actors")
+  @@map("users")
 }
